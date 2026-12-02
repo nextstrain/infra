@@ -31,10 +31,14 @@ Make those changes so:
 > access to read and modify resources in our account.
 >
 > You'll also need authentication for the [GitHub provider][]. This can be done
-> via GitHub CLI or a `GITHUB_TOKEN` environment variable with the following
-> fine-grained token permissions on our repos:
+> as an owner of the organization via GitHub CLI or a `GITHUB_TOKEN` environment
+> variable with the following fine-grained token permissions on our repos:
 >
 >   - `actions:write`
+>   - `administration:write`
+>
+> and on our organization:
+>
 >   - `administration:write`
 >
 > You'll also need authentication for the [DNSimple provider][], provided via a
