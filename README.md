@@ -27,27 +27,33 @@ Make those changes so:
     terraform -chdir=env/production apply plan
 
 > [!IMPORTANT]
-> You'll need ambiently-configured AWS credentials with broad admin-level
-> access to read and modify resources in our account.
+> You'll need permissions in your ambient environment for the following providers:
 >
-> You'll also need authentication for the [GitHub provider][]. This can be done
-> as an owner of the organization via GitHub CLI or a `GITHUB_TOKEN` environment
-> variable with the following fine-grained token permissions on our repos:
+> 1. [AWS provider][]. Needs broad admin-level access to read and modify
+>    resources in our account. Permissions can be provided via [environment
+>    variables][].
 >
->   - `actions:write`
->   - `administration:write`
+> 2. [GitHub provider][]. Requires an organization owner.
+>    Permissions can be provided via GitHub CLI or a `GITHUB_TOKEN` environment
+>    variable with the following fine-grained token permissions on our repos:
 >
-> and on our organization:
+>    - `actions:write`
+>    - `administration:write`
 >
->   - `administration:write`
+>    and on our organization:
 >
-> You'll also need authentication for the [DNSimple provider][], provided via a
-> `DNSIMPLE_TOKEN` environment variable (an account API access token).
+>    - `administration:write`
+>
+> 3. [DNSimple provider][]. Permissions can be provided via a
+>    `DNSIMPLE_TOKEN` environment variable (an [account API access token][]).
 >
 > Please step cautiously and be careful when using these credentials!
 
+[AWS provider]: https://registry.terraform.io/providers/hashicorp/aws/latest
+[environment variables]: https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html
 [GitHub provider]: https://registry.terraform.io/providers/integrations/github/latest/docs
 [DNSimple provider]: https://registry.terraform.io/providers/dnsimple/dnsimple/latest/docs
+[account API access token]: https://app.dnsimple.com/a/79981/account/api_tokens
 
 ## Documentation
 
