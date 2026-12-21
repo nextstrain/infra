@@ -21,6 +21,7 @@ locals {
     "hmpv"            = ["hmpv"],
     "lassa"           = ["lassa"],
     "measles"         = ["measles"],
+    "mers"            = ["mers"],
     "mumps"           = ["mumps"],
     "mpox"            = ["mpox"],
     "ncov"            = ["ncov", "ncov-ingest"],
