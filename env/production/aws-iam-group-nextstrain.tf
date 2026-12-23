@@ -21,7 +21,6 @@ resource "aws_iam_group_policy_attachments_exclusive" "nextstrain" {
     aws_iam_policy.AllowEditingOfNextstrainNcovPrivateBucket.arn,
     aws_iam_policy.AllowEditingOfNextstrainS3Buckets.arn,
     aws_iam_policy.AllowEditingOfNextstrainStagingBucket.arn,
-    aws_iam_policy.IAMSelfService.arn,
     aws_iam_policy.NextstrainJobsAccessToBatch.arn,
     aws_iam_policy.NextstrainJobsAccessToBucket.arn,
     aws_iam_policy.NextstrainJobsAccessToLogs.arn,
