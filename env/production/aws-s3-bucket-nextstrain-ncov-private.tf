@@ -3,6 +3,9 @@ import {
   id = "nextstrain-ncov-private"
 }
 
+# Special-case for the historical reason that nextstrain-ncov-private predates
+# the more general nextstrain-data-private.  This bucket is akin to
+# nextstrain-data-private/files/{workflows,datasets}/ncov/.
 resource "aws_s3_bucket" "nextstrain-ncov-private" {
   bucket        = "nextstrain-ncov-private"
   force_destroy = null

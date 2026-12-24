@@ -40,13 +40,13 @@ resource "aws_iam_role" "GitHubActionsRoleNextstrainRepo" {
 
     # Special-case repos associated with ncov
     contains(each.value, "ncov")
-      ? [aws_iam_policy.NextstrainPathogenNcovPrivate.arn,
+      ? [aws_iam_policy.AllowEditingOfNextstrainNcovPrivateBucket.arn,
          aws_iam_policy.NextstrainPathogenNcovNonStandardPaths.arn]
       : [],
 
     # Special-case forecasts-ncov repo
     each.key == "forecasts-ncov"
-      ? [aws_iam_policy.NextstrainPathogenNcovPrivateReadOnly.arn]
+      ? [aws_iam_policy.AllowReadingOfNextstrainNcovPrivateBucket.arn]
       : [],
 
     # Special-case seasonal-flu repo

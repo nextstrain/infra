@@ -34,6 +34,7 @@ resource "aws_iam_policy" "AllowEditingOfNextstrainNcovPrivateBucket" {
           "s3:GetObjectVersion",
           "s3:GetObjectVersionTagging",
           "s3:DeleteObject"
+          # but NOT s3:DeleteObjectVersion so objects can't be completely wiped
         ],
         "Resource": "arn:aws:s3:::nextstrain-ncov-private/*"
       }
