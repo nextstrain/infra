@@ -49,6 +49,11 @@ resource "aws_iam_role" "GitHubActionsRoleNextstrainRepo" {
       ? [aws_iam_policy.NextstrainPathogenNcovPrivateReadOnly.arn]
       : [],
 
+    # Special-case seasonal-flu repo
+    each.key == "seasonal-flu"
+      ? [aws_iam_policy.AllowEditingOfNextstrainTiterDataPrivateBucket.arn]
+      : [],
+
     # Builds inside the AWS Batch runtime need access to the jobs bucket.
     aws_iam_policy.NextstrainJobsAccessToBucket.arn,
   ])
